@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}My Blog{% endblock %}</title>
+<style>:root{color-scheme:light dark}body{max-width:40rem;margin:2rem auto;padding:0 1rem;font:1.1rem/1.6 system-ui}</style>
+<a href="{{ config.base_url }}">Home</a>
+{% block content %}
+<ul>
+{% for p in section.pages %}
+  <li><a href="{{ p.permalink }}">{{ p.title }}</a> ({{ p.date }})</li>
+{% endfor %}
+</ul>
+{% endblock %}
+</html>
